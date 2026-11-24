@@ -1,5 +1,12 @@
 # TwinJay (Thor) changes
 
+## 0.23.1-thor.1 — cleartext scoped to local networks
+
+- Cleartext HTTP is no longer allowed app-wide: the manifest now uses a network security config
+  that denies cleartext except for loopback, and the OkHttp layer (plugin requests, casting)
+  blocks `http://`/`ws://` to public hosts while still allowing loopback, private (RFC 1918) and
+  link-local addresses. Developer mode gains an `allowCleartext` escape hatch for testing.
+
 ## 0.23.0-thor.1 — queue that lasts, shuffle and a longer sleep timer
 
 - Queue: the queue is saved and restored after the app restarts (up to 200 items). Nothing starts
@@ -12,6 +19,7 @@
   "Queue <date time>".
 - New unit tests for the queue store, the shuffle and the sleep timer arithmetic.
 - `ROADMAP.md` is replaced by a new roadmap (round 7).
+
 
 ## 0.21.0-thor.1 — play next and a softer sleep timer
 

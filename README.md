@@ -1,6 +1,6 @@
 # Bluejay Thor
 
-**[Download the ARM64 APK for the Thor](https://github.com/Tufein/Twinjay/releases/download/v0.23.0-thor.1/TwinJay-v0.23.0-thor.1-arm64.apk)** — unofficial preview `0.23.0-thor.1` ([release notes](https://github.com/Tufein/Twinjay/releases/tag/v0.23.0-thor.1), with `SHA256SUMS.txt` and `apk-signature.txt`).
+**[Download the ARM64 APK for the Thor](https://github.com/Tufein/Twinjay/releases/download/v0.23.1-thor.1/TwinJay-v0.23.1-thor.1-arm64.apk)** — unofficial preview `0.23.1-thor.1` ([release notes](https://github.com/Tufein/Twinjay/releases/tag/v0.23.1-thor.1), with `SHA256SUMS.txt` and `apk-signature.txt`).
 
 An unofficial continuation of [Bluejay](https://github.com/tsutsen/bluejay) for
 Android handhelds with two screens, including the AYN Thor.
