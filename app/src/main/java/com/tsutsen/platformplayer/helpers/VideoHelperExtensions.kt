@@ -14,13 +14,13 @@ import com.tsutsen.platformplayer.logging.Logger
 
 fun IVideoSource.getHttpDataSourceFactory(): DataSource.Factory {
     return DefaultHttpDataSource.Factory()
-        .setUserAgent("Bluejay/1.0")
+        .setUserAgent("TwinJay/1.0")
         .setAllowCrossProtocolRedirects(true)
 }
 
 fun IAudioSource.getHttpDataSourceFactory(): DataSource.Factory {
     return DefaultHttpDataSource.Factory()
-        .setUserAgent("Bluejay/1.0")
+        .setUserAgent("TwinJay/1.0")
         .setAllowCrossProtocolRedirects(true)
 }
 

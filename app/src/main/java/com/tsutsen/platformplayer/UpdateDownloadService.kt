@@ -278,7 +278,7 @@ class UpdateDownloadService : Service() {
 
         try {
             val ctx = applicationContext
-            StateAnnouncement.instance.registerAnnouncement("install-update-apk", "Bluejay v${version} is ready!", "You can now install the new Bluejay version.", AnnouncementType.SESSION, OffsetDateTime.now(), "update", "Install") {
+            StateAnnouncement.instance.registerAnnouncement("install-update-apk", "TwinJay v${version} is ready!", "You can now install the new TwinJay version.", AnnouncementType.SESSION, OffsetDateTime.now(), "update", "Install") {
                 UpdateNotificationManager.cancelAll(ctx)
                 UpdateInstaller.startInstall(ctx, version, apkFile)
             }

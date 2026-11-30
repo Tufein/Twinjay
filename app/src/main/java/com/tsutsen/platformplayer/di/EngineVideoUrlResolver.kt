@@ -167,7 +167,7 @@ class EngineVideoUrlResolver
                 val httpDataSourceFactory =
                     DefaultHttpDataSource
                         .Factory()
-                        .setUserAgent("Bluejay/1.0")
+                        .setUserAgent("TwinJay/1.0")
                         .setAllowCrossProtocolRedirects(true)
 
                 // Try to resolve video source

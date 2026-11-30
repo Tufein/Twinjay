@@ -9,6 +9,8 @@
     </style>
     <!-- No action bar theme for Compose activities -->
     <style name="Theme.App.NoActionBar" parent="Theme.Material3.DynamicColors.DayNight">
+        <!-- TwinJay: no wallpaper-colored flash before Compose draws -->
+        <item name="android:windowBackground">@color/twinjay_window_bg</item>
         <item name="windowActionBar">false</item>
         <item name="windowNoTitle">true</item>
         <!-- Extend into the camera-cutout area (short edges) so the

@@ -112,7 +112,7 @@ fun BluejayTheme(
     MaterialTheme(
         colorScheme = resolvedScheme,
         motionScheme = motionScheme,
-        shapes = Shapes(),
+        shapes = TwinJayShapes,
         typography = typography,
         content = {
             CompositionLocalProvider(

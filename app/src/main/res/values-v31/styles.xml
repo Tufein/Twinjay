@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- TwinJay splash: launcher icon on the arcade-night background -->
+    <style name="Theme.App.NoActionBar" parent="Theme.Material3.DynamicColors.DayNight">
+        <item name="android:windowBackground">@color/twinjay_window_bg</item>
+        <item name="windowActionBar">false</item>
+        <item name="windowNoTitle">true</item>
+        <item name="android:windowLayoutInDisplayCutoutMode">shortEdges</item>
+        <item name="android:windowSplashScreenBackground">@color/twinjay_splash_bg</item>
+    </style>
+</resources>

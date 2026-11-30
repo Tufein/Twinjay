@@ -1059,7 +1059,7 @@ class PlayerRepositoryImpl(
     private fun createHttpDataSourceFactory(): DefaultHttpDataSource.Factory =
         DefaultHttpDataSource
             .Factory()
-            .setUserAgent("Bluejay/1.0")
+            .setUserAgent("TwinJay/1.0")
             .setAllowCrossProtocolRedirects(true)
 
     private fun createMediaSourceFromUrl(url: String): MediaSource {

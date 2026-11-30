@@ -79,6 +79,13 @@ class PlatformPlayerApp : Application() {
 
         applyThemeMode()
 
+        // TwinJay's own palette is the default look: switch Material You off once.
+        if (!Settings.instance.appearance.twinjayLookApplied) {
+            Settings.instance.appearance.twinjayLookApplied = true
+            Settings.instance.appearance.dynamicColor = false
+            Settings.instance.save()
+        }
+
         if (Settings.instance.appearance.dynamicColor) {
             Log.d(TAG, "DynamicColors.applyToActivitiesIfAvailable(this)")
             DynamicColors.applyToActivitiesIfAvailable(this)

@@ -2550,7 +2550,7 @@ private fun AboutItems(viewModel: SettingsViewModel) {
 
         if (context.packageName == "com.tufein.bluejay.thor") {
             Text(
-                text = "$applicationLabel is an unofficial continuation of Bluejay by tsutsen, made for the AYN Thor. " +
+                text = "$applicationLabel is a video app made for the AYN Thor, with a dual-screen player, a companion screen and a look of its own. " +
                     "App updates come from this project's GitHub releases (use Check for updates below); source plugins keep their normal updates.",
                 style = MaterialTheme.typography.bodyMedium,
                 color = scheme.onSurfaceVariant,
@@ -2559,9 +2559,9 @@ private fun AboutItems(viewModel: SettingsViewModel) {
 
         Text(
             text =
-                "Bluejay is a rewrite of Grayjay media app by FUTO and it still " +
-                    "relies on the plugins developped and updated by them! So if you " +
-                    "love this app, consider supporting the original project and their team.",
+                "Credits: $applicationLabel is built on Bluejay by tsutsen, which is a rewrite of the " +
+                    "Grayjay media app by FUTO. It still relies on the source plugins developed and " +
+                    "updated by FUTO. The original license notices are kept below.",
             style = MaterialTheme.typography.bodyMedium,
             color = scheme.onSurfaceVariant,
         )
@@ -2635,18 +2635,25 @@ private fun AboutItems(viewModel: SettingsViewModel) {
             )
             SettingsOptionCard(
                 icon = Icons.Filled.Launch,
-                title = "Support Grayjay",
-                subtitle = "grayjay.app — the original project",
+                title = "Grayjay (FUTO)",
+                subtitle = "grayjay.app — where it all started",
                 onClick = { openUrl(context, "https://grayjay.app") },
                 groupPosition = GroupPosition.Middle,
             )
             SettingsOptionCard(
                 icon = Icons.Filled.Code,
-                title = "Bluejay source",
-                subtitle = "Original application by tsutsen",
+                title = "Bluejay (tsutsen)",
+                subtitle = "The application this one is built on",
                 onClick = {
                     openUrl(context, "https://github.com/tsutsen/bluejay")
                 },
+                groupPosition = GroupPosition.Middle,
+            )
+            SettingsOptionCard(
+                icon = Icons.Filled.Code,
+                title = "$applicationLabel source",
+                subtitle = "github.com/Tufein/Twinjay",
+                onClick = { openUrl(context, "https://github.com/Tufein/Twinjay") },
                 groupPosition = GroupPosition.Middle,
             )
             SettingsOptionCard(

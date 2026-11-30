@@ -1,5 +1,17 @@
 # TwinJay (Thor) changes
 
+## 0.24.0-thor.1 — TwinJay gets its own face
+
+- New "arcade night" palette (indigo-black, blue/cyan from the icon, pink accent) for light and dark,
+  with full Material 3 surface-container levels. Material You is switched off once on first start
+  (Settings > Appearance can turn it back on).
+- Rounder corner scale (`TwinJayShapes`) and bolder titles/labels (`Typography.kt`).
+- Splash and window background use the TwinJay colors, so there is no wallpaper-colored flash at start.
+- Branding: user agent, cast device name and update announcement say TwinJay; the About screen is
+  rewritten and keeps the credits and license links (Grayjay by FUTO, Bluejay by tsutsen) and gets a link
+  to this project's source.
+- applicationId stays `com.tufein.bluejay.thor` so updates over the installed app keep working.
+
 ## 0.23.0-thor.1 — queue that lasts, shuffle and a longer sleep timer
 
 - Queue: the queue is saved and restored after the app restarts (up to 200 items). Nothing starts
