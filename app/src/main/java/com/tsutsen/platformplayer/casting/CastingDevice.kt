@@ -184,7 +184,7 @@ class CastingDevice(val device: RsCastingDevice) {
     fun changeSpeed(speed: Double) = device.changeSpeed(speed)
     fun connect() = device.connect(
         ApplicationInfo(
-            "Bluejay Android",
+            "TwinJay Android",
             "${BuildConfig.VERSION_NAME}-${BuildConfig.FLAVOR}",
             "${Build.MANUFACTURER} ${Build.MODEL}"
         ),

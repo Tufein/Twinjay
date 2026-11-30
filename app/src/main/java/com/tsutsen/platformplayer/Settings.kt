@@ -344,6 +344,10 @@ class Settings {
         // Material You (wallpaper) color scheme
         var dynamicColor: Boolean = true
 
+        // One-time switch to the TwinJay palette (turns Material You off once;
+        // the user can still turn it back on in Settings > Appearance).
+        var twinjayLookApplied: Boolean = false
+
         // UI rounding as a percent (100 = shipped radii, 0 = sharp)
         var uiRounding: Int = 100
 
