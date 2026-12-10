@@ -24,6 +24,7 @@ fi
     --tests '*CompanionSleepPolicyTest' \
     --tests '*TakeoutCsvTest' \
     --tests '*WatchHistoryCsvTest' \
+    --tests '*QueueTransferTest' \
     --tests '*DownloadRetryTest' \
     --tests '*HomeFilterTest' \
     --tests '*StaleDownloadsTest' \

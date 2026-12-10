@@ -29,6 +29,12 @@ Instellingen > About > "Share app log" of Diagnostics > "Send bug report".
 - [ ] Diagnostics: "Source problems" verschijnt na een bronfout
 - [ ] Lay-outprofiel wisselt mee met wifi/mobiel
 
+## Nieuw in 0.25.0
+- [ ] Instellingen > Backup & restore > "Export queue": deelbaar tekstbestand; "Import queue" voegt de
+      video's achteraan toe (ook na een herinstallatie)
+- [ ] Diagnostics > "Downloads in progress": status en reden zichtbaar; "Retry now" start meteen
+- [ ] Een download laten mislukken en daarna via Diagnostics met "Retry now" opnieuw starten
+
 ## Nieuw in 0.24.0
 - [ ] Video met hoofdstukken: L1/R1 springt naar het vorige/volgende hoofdstuk; zonder hoofdstukken
       schuift het nog steeds 10 s (Instellingen > Controller > "Chapter skip on shoulders" uit = altijd 10 s)

@@ -19,6 +19,9 @@ object WhatsNew {
 
     private val notes: Map<String, String> =
         mapOf(
+            "0.25.0-thor.1" to
+                "- Backup & restore: export the queue to a file, import it on another device\n" +
+                "- Diagnostics: queued and failed downloads with a Retry now button",
             "0.24.0-thor.1" to
                 "- Chapter skip on the L1/R1 shoulder buttons (videos with chapters)\n" +
                 "- Second screen queue: shuffle upcoming and clear the queue\n" +

@@ -1,8 +1,15 @@
-# TwinJay roadmap, ronde 8
+# TwinJay roadmap, ronde 9
 
-Opgesteld op 2026-12-10, na release 0.24.0-thor.1. De vorige roadmap (ronde 7) is deels gebouwd;
+Opgesteld op 2026-12-10, na release 0.25.0-thor.1. De vorige roadmap (ronde 8) is deels gebouwd;
 wat nog openstond staat hieronder opnieuw. Dit is een voorstel, geen belofte.
 Formaat: S = enkele uren, M = een dag, L = meerdere dagen. Alles is alleen door CI getest, niet op de Thor.
+
+## Gebouwd in 0.25.0
+
+| # | Item | Wat het doet |
+|---|------|--------------|
+| 14 | Wachtrij importeren/exporteren | Instellingen > Backup & restore: de wachtrij als tekstbestand delen en op een ander toestel weer toevoegen. |
+| — | Wachtrij zichtbaar in Diagnostics | "Downloads in progress" toont wachtende en mislukte downloads, de reden en de volgende poging; "Retry now" zet de wachttijd terug. |
 
 ## Gebouwd in 0.24.0
 
@@ -13,13 +20,13 @@ Formaat: S = enkele uren, M = een dag, L = meerdere dagen. Alles is alleen door 
 | 12 | Kijkgeschiedenis exporteren (CSV) | Instellingen > Backup & restore > "Export watch history (CSV)". |
 | 7 | Downloads opnieuw proberen met toenemende wachttijd | 1, 5, 15, 60, 180, 360 minuten; de teller overleeft een herstart en een WorkManager-taak wekt de wachtrij. |
 
-## Nog open uit de vorige roadmap
+## Nog open uit de vorige roadmaps
 
 | # | Item | Status |
 |---|------|--------|
 | 4 | YouTube sneller starten | Wacht op een afspeellog van de Thor (Diagnostics > Share playback log). Zonder log is gokken. |
 | 5 | Oude releases opruimen | Wacht op akkoord van Stefan, want verwijderen kan niet terug. De workflow `cleanup-releases.yml` staat klaar. |
-| 6 | Testrondje op het toestel | `docs/validation/thor-device-checklist.md` bevat nu ook 0.24.0. Alles sinds 0.9.0 is ongetest op de Thor. |
+| 6 | Testrondje op het toestel | `docs/validation/thor-device-checklist.md` bevat nu ook 0.25.0. Alles sinds 0.9.0 is ongetest op de Thor. |
 
 ## Voorstel voor volgende rondes
 
@@ -27,13 +34,12 @@ Formaat: S = enkele uren, M = een dag, L = meerdere dagen. Alles is alleen door 
 |---|------|--------|--------|
 | 11 | Kleur van het tweede scherm uit de thumbnail | Retro-arcade gevoel; raakt de Compose-thema's, dus eerst op het toestel proberen. | M |
 | 13 | Echte volume-normalisatie met loudness-data | Nu een schatting; echte data bestaat alleen als de bron het levert. | L |
-| 14 | Wachtrij importeren/exporteren | De wachtrij kan al bewaard worden en als afspeellijst opgeslagen; een bestand meenemen naar een tweede toestel ontbreekt nog. | S |
 | 15 | Snelheid per video onthouden | Nu per kanaal; een gastvideo op 1,5× zetten en de volgende video weer op 1× voelt inconsistent. | S |
 
 ## Volgorde
 
 1. Eerst het testrondje (6) en het afspeellog voor punt 4; dat bepaalt wat echt stuk is.
-2. Daarna 14 en 15: klein en laag risico.
+2. Daarna 15: klein en laag risico.
 3. 11 en 13 pas na het testrondje.
 
 ## Open vragen voor Stefan

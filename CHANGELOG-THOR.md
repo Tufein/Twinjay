@@ -1,5 +1,15 @@
 # TwinJay (Thor) changes
 
+## 0.25.0-thor.1 — queue files and a retry you can see
+
+- Settings > Backup & restore: "Export queue" shares the current queue as a small text file;
+  "Import queue" adds the videos from such a file to the end of the current queue. The file uses the
+  same format the app keeps between restarts, so it survives a reinstall or moves to another device.
+- Diagnostics: "Downloads in progress" lists queued and failed downloads with their state, the
+  reason a download failed and when the next automatic attempt is due. "Retry now" resets the
+  backoff and starts the download immediately.
+- Unit tests for the queue file round-trip (header, plain and damaged files).
+
 ## 0.24.0-thor.1 — chapters on the shoulders, queue control and history CSV
 
 - Controller: L1/R1 jump to the previous/next chapter when the video has chapters; videos without

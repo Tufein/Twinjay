@@ -1,11 +1,13 @@
 package com.tsutsen.platformplayer.backup
 
+import android.content.Context
 import android.net.Uri
 import androidx.core.app.ShareCompat
 import androidx.core.content.FileProvider
 import com.tsutsen.platformplayer.R
 import com.tsutsen.platformplayer.Settings
 import com.tsutsen.platformplayer.UIDialogs
+import com.tsutsen.platformplayer.core.data.repository.PlaybackQueueRepository
 import com.tsutsen.platformplayer.core.database.dao.HistoryDao
 import com.tsutsen.platformplayer.core.database.dao.SavedVideoDao
 import com.tsutsen.platformplayer.readBytes
@@ -39,6 +41,7 @@ class AppBackupProvider
     constructor(
         private val savedVideoDao: SavedVideoDao,
         private val historyDao: HistoryDao,
+        private val playbackQueueRepository: PlaybackQueueRepository,
     ) : BackupProvider {
 
     override suspend fun summary(): BackupSummary = withContext(Dispatchers.IO) {
@@ -88,11 +91,7 @@ class AppBackupProvider
                     withContext(Dispatchers.Main) { UIDialogs.toast("No watch history to export") }
                     return@launch
                 }
-                val dir = File(context.cacheDir, "shares").apply { mkdirs() }
-                val stamp =
-                    java.time.LocalDate.now().format(java.time.format.DateTimeFormatter.ISO_LOCAL_DATE)
-                val file = File(dir, "TwinJay-history-$stamp.csv")
-                file.writeText(WatchHistoryCsv.build(rows))
+                val file = shareFile(context, "TwinJay-history-${today()}.csv", WatchHistoryCsv.build(rows))
                 val uri = FileProvider.getUriForFile(context, context.resources.getString(R.string.authority), file)
                 withContext(Dispatchers.Main) {
                     ShareCompat.IntentBuilder(activity)
@@ -108,6 +107,71 @@ class AppBackupProvider
                 }
             }
         }
+    }
+
+    override fun exportQueue() {
+        val items = playbackQueueRepository.queue.value
+        if (items.isEmpty()) {
+            UIDialogs.toast("The queue is empty")
+            return
+        }
+        val context = StateApp.instance.contextOrNull ?: return
+        val activity = StateApp.instance.activity ?: return
+        StateApp.instance.scope.launch(Dispatchers.IO) {
+            try {
+                val file = shareFile(context, "TwinJay-queue-${today()}.txt", QueueTransfer.exportText(items))
+                val uri = FileProvider.getUriForFile(context, context.resources.getString(R.string.authority), file)
+                withContext(Dispatchers.Main) {
+                    ShareCompat.IntentBuilder(activity)
+                        .setType("text/plain")
+                        .setSubject("TwinJay queue")
+                        .setStream(uri)
+                        .setChooserTitle("Export queue")
+                        .startChooser()
+                }
+            } catch (t: Throwable) {
+                withContext(Dispatchers.Main) {
+                    UIDialogs.toast("Could not export the queue: ${t.message}")
+                }
+            }
+        }
+    }
+
+    override fun importQueue() {
+        val activity = StateApp.instance.activity ?: return
+        val context = StateApp.instance.contextOrNull ?: return
+        StateApp.instance.requestFileReadAccess(activity, null, "text/plain") { doc ->
+            if (doc == null) return@requestFileReadAccess
+            StateApp.instance.scope.launch(Dispatchers.IO) {
+                try {
+                    val text = doc.readBytes(context)?.toString(Charsets.UTF_8) ?: ""
+                    val items = QueueTransfer.importText(text)
+                    withContext(Dispatchers.Main) {
+                        if (items.isEmpty()) {
+                            UIDialogs.toast("No videos found in that file")
+                        } else {
+                            playbackQueueRepository.addAll(items)
+                            UIDialogs.toast(
+                                if (items.size == 1) "1 video added to the queue" else "${items.size} videos added to the queue",
+                            )
+                        }
+                    }
+                } catch (t: Throwable) {
+                    withContext(Dispatchers.Main) {
+                        UIDialogs.toast("Could not import the queue: ${t.message}")
+                    }
+                }
+            }
+        }
+    }
+
+    private fun today(): String =
+        java.time.LocalDate.now().format(java.time.format.DateTimeFormatter.ISO_LOCAL_DATE)
+
+    /** Writes [text] under the app cache and returns the file (shareable via FileProvider). */
+    private fun shareFile(context: Context, name: String, text: String): File {
+        val dir = File(context.cacheDir, "shares").apply { mkdirs() }
+        return File(dir, name).apply { writeText(text) }
     }
 
     // How many leaf settings values differ from a fresh default Settings.

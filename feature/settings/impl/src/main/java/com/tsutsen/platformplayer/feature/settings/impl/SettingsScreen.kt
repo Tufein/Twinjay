@@ -2420,6 +2420,24 @@ private fun BackupItems(viewModel: SettingsViewModel) {
             style = MaterialTheme.typography.bodySmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
+
+        Text("Queue", style = MaterialTheme.typography.titleMedium)
+        Column(verticalArrangement = Arrangement.spacedBy(Tokens.SpaceXs)) {
+            SettingsOptionCard(
+                icon = Icons.Filled.Reorder,
+                title = "Export queue",
+                subtitle = "Share the current queue as a file you can open on another device",
+                onClick = { viewModel.exportQueue() },
+                groupPosition = GroupPosition.First,
+            )
+            SettingsOptionCard(
+                icon = Icons.Filled.Reorder,
+                title = "Import queue",
+                subtitle = "Add the videos from a queue file to the end of the current queue",
+                onClick = { viewModel.importQueue() },
+                groupPosition = GroupPosition.Last,
+            )
+        }
     }
 
     if (confirmRestore) {

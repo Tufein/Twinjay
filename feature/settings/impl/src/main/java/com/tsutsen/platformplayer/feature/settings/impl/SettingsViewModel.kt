@@ -121,6 +121,10 @@ class SettingsViewModel
 
         fun exportHistoryCsv() = backupProvider.exportHistoryCsv()
 
+        fun exportQueue() = backupProvider.exportQueue()
+
+        fun importQueue() = backupProvider.importQueue()
+
         fun importBackup() = backupProvider.importBackup()
 
         /** User playlists, for the dual-screen library-slot picker. */

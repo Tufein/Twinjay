@@ -92,8 +92,9 @@ object PlayerRepositoryModule {
     fun provideBackupProvider(
         savedVideoDao: com.tsutsen.platformplayer.core.database.dao.SavedVideoDao,
         historyDao: com.tsutsen.platformplayer.core.database.dao.HistoryDao,
+        playbackQueueRepository: com.tsutsen.platformplayer.core.data.repository.PlaybackQueueRepository,
     ): com.tsutsen.platformplayer.feature.settings.impl.BackupProvider =
-        com.tsutsen.platformplayer.backup.AppBackupProvider(savedVideoDao, historyDao)
+        com.tsutsen.platformplayer.backup.AppBackupProvider(savedVideoDao, historyDao, playbackQueueRepository)
 
     @Provides
     @Singleton

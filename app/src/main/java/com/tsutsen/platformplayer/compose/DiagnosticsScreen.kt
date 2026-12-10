@@ -111,6 +111,7 @@ fun DiagnosticsScreen() {
             }) { Text("Send bug report") }
         }
         item { BiggestDownloads() }
+        item { QueuedDownloads() }
         item { CleanupSuggestion() }
         item { HorizontalDivider() }
         item { Text("Sources (${enabled.size} on of ${available.size})", style = MaterialTheme.typography.titleMedium) }
@@ -263,6 +264,55 @@ private fun BiggestDownloads() {
                     runCatching { downloads.deleteCachedVideo(v.id) }
                     tick.intValue++
                 }) { Text("Delete") }
+            }
+        }
+    }
+}
+
+
+/** Downloads still waiting or failing, with a manual "Retry now". */
+@Composable
+private fun QueuedDownloads() {
+    val tick = androidx.compose.runtime.remember { androidx.compose.runtime.mutableIntStateOf(0) }
+    val downloads = com.tsutsen.platformplayer.states.StateDownloads.instance
+    val queued = androidx.compose.runtime.remember(tick.intValue) { downloads.getDownloading() }
+    if (queued.isEmpty()) return
+    val now = System.currentTimeMillis()
+    Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+        Text("Downloads in progress", style = MaterialTheme.typography.titleMedium)
+        Text(
+            if (queued.size == 1) "1 download is queued." else "${queued.size} downloads are queued.",
+            style = MaterialTheme.typography.bodySmall,
+        )
+        queued.take(6).forEach { download ->
+            val status =
+                when {
+                    download.state == com.tsutsen.platformplayer.downloads.VideoDownload.State.ERROR ->
+                        download.error ?: "Failed"
+                    download.nextRetryAt > now ->
+                        "Waiting ${((download.nextRetryAt - now + 59_999L) / 60_000L)} min"
+                    else -> "${download.state} ${(download.progress * 100).toInt()}%"
+                }
+            Row(Modifier.fillMaxWidth(), verticalAlignment = androidx.compose.ui.Alignment.CenterVertically) {
+                Column(Modifier.weight(1f)) {
+                    Text(
+                        download.name,
+                        maxLines = 1,
+                        style = MaterialTheme.typography.bodyMedium,
+                    )
+                    Text(status, style = MaterialTheme.typography.bodySmall, maxLines = 2)
+                }
+                androidx.compose.material3.TextButton(onClick = {
+                    // A manual retry starts over: no leftover backoff, so
+                    // the service picks it up on the next check.
+                    download.retryAttempts = 0
+                    download.nextRetryAt = 0
+                    download.error = null
+                    download.changeState(com.tsutsen.platformplayer.downloads.VideoDownload.State.QUEUED)
+                    downloads.updateDownloading(download)
+                    downloads.checkForDownloadsTodos()
+                    tick.intValue++
+                }) { Text("Retry now") }
             }
         }
     }

@@ -32,4 +32,10 @@ interface BackupProvider {
      * to export.
      */
     fun exportHistoryCsv()
+
+    /** Shares the current playback queue as a small text file. */
+    fun exportQueue()
+
+    /** Picks a queue file and appends its videos to the current queue. */
+    fun importQueue()
 }
