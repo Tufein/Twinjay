@@ -28,6 +28,7 @@ import com.tsutsen.platformplayer.core.model.PlaylistOption
 import com.tsutsen.platformplayer.core.model.LiveChatUiState
 import com.tsutsen.platformplayer.core.model.SavedVideoType
 import com.tsutsen.platformplayer.core.model.VideoCard
+import com.tsutsen.platformplayer.core.model.toVideoCard
 import com.tsutsen.platformplayer.core.model.VideoChapter
 import com.tsutsen.platformplayer.core.datastore.model.ControllerPreferences
 import com.tsutsen.platformplayer.core.model.PlayerControllerActions
@@ -737,6 +738,7 @@ class PlayerViewModel
                 url = url,
             )
 
+
         fun play(
             videoId: String,
             initial: com.tsutsen.platformplayer.core.model.ContentItem? = null,
@@ -842,21 +844,28 @@ class PlayerViewModel
             direction: Int,
             chapterSkip: Boolean,
         ) {
-            if (chapterSkip && state.chapters.isNotEmpty()) {
-                val playerState = playerRepository.playerState.value
-                val position = playerRepository.exoPlayer?.currentPosition ?: playerState.currentPositionMs
-                val target =
-                    if (direction < 0) ChapterSeek.previousStart(state.chapters, position)
-                    else ChapterSeek.nextStart(state.chapters, position)
-                if (target != null) {
-                    val duration =
-                        playerRepository.exoPlayer?.duration?.takeIf { it > 0 }
-                            ?: playerState.durationMs
-                    seekTo(PlayerSeekBounds.clamp(target, duration, endPaddingMs = 500))
-                    return
-                }
-            }
+            if (chapterSkip && seekChapter(state, direction)) return
             seekBy(deltaMs)
+        }
+
+        /**
+         * Jumps to the previous/next chapter start. Returns false (and does
+         * nothing) when the video has no chapters or no chapter that way, so
+         * a dedicated chapter button is never a plain seek in disguise.
+         */
+        private fun seekChapter(state: PlayerUiState.Loaded, direction: Int): Boolean {
+            if (state.chapters.isEmpty()) return false
+            val playerState = playerRepository.playerState.value
+            val position = playerRepository.exoPlayer?.currentPosition ?: playerState.currentPositionMs
+            val target =
+                if (direction < 0) ChapterSeek.previousStart(state.chapters, position)
+                else ChapterSeek.nextStart(state.chapters, position)
+            if (target == null) return false
+            val duration =
+                playerRepository.exoPlayer?.duration?.takeIf { it > 0 }
+                    ?: playerState.durationMs
+            seekTo(PlayerSeekBounds.clamp(target, duration, endPaddingMs = 500))
+            return true
         }
 
         /** Current ExoPlayer position in ms (0 when no player). */
@@ -959,6 +968,9 @@ class PlayerViewModel
 
                             PlayerControllerActions.SEEK_FORWARD ->
                                 seekChapterOrBy(state, prefs.seekForwardSeconds * 1000L, 1, prefs.chapterSkip)
+
+                            PlayerControllerActions.CHAPTER_BACK -> seekChapter(state, -1)
+                            PlayerControllerActions.CHAPTER_FORWARD -> seekChapter(state, 1)
 
                             PlayerControllerActions.NEXT -> skipNext()
                             PlayerControllerActions.PREVIOUS -> skipPrevious()

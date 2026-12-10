@@ -46,6 +46,14 @@ class PlaybackControlsTest {
         val playKey = Actions.ALL.first { it.id == Actions.PLAY_PAUSE }.defaultKeyCode
         assertEquals(Actions.PLAY_PAUSE, ControllerBindings.actionFor(playKey, ControllerPreferences()))
     }
+
+    @Test fun actionsWithoutADefaultDoNotSwallowUnknownKeys() {
+        val chapter = Actions.ALL.first { it.id == Actions.CHAPTER_FORWARD }
+        assertFalse(chapter.hasDefaultKey)
+        assertNull(ControllerBindings.actionFor(0, ControllerPreferences()))
+        val bound = ControllerPreferences(mappings = mapOf(Actions.CHAPTER_FORWARD to ControllerBinding(901)))
+        assertEquals(Actions.CHAPTER_FORWARD, ControllerBindings.actionFor(901, bound))
+    }
     @Test fun overlappingSpeedHoldsRestoreTheRemainingModifier() {
         val hold = ControllerSpeedHold()
         assertEquals(3f, hold.press(1, 10, Actions.SPEED_UP, 1.5f))

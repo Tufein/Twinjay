@@ -49,6 +49,7 @@ import com.tsutsen.platformplayer.core.model.ContentItem
 import com.tsutsen.platformplayer.core.model.ContentType
 import com.tsutsen.platformplayer.core.model.SavedVideoType
 import com.tsutsen.platformplayer.core.model.toContentItem
+import com.tsutsen.platformplayer.core.model.toVideoCard
 import com.tsutsen.platformplayer.feature.player.impl.HistoryTracker
 import com.tsutsen.platformplayer.feature.player.impl.PlayerEvent
 import com.tsutsen.platformplayer.feature.player.impl.PlayerEventBus
@@ -468,6 +469,24 @@ internal fun CompanionContent(
                                     onQueueMove = { from, to -> playbackQueueRepository.move(from, to) },
                                     onQueueShuffle = { playbackQueueRepository.shuffleUpcoming() },
                                     onQueueClear = { playbackQueueRepository.clearUpcoming() },
+                                    onQueueSave = {
+                                        val items = playbackQueueRepository.queue.value
+                                        if (items.isNotEmpty()) {
+                                            scope.launch {
+                                                val now = java.util.Calendar.getInstance()
+                                                val name =
+                                                    com.tsutsen.platformplayer.core.data.player.QueuePlaylistName.of(
+                                                        now.get(java.util.Calendar.YEAR),
+                                                        now.get(java.util.Calendar.MONTH) + 1,
+                                                        now.get(java.util.Calendar.DAY_OF_MONTH),
+                                                        now.get(java.util.Calendar.HOUR_OF_DAY),
+                                                        now.get(java.util.Calendar.MINUTE),
+                                                    )
+                                                val id = libraryRepository.createPlaylist(name)
+                                                items.forEach { libraryRepository.addVideoToPlaylist(id, it.toVideoCard()) }
+                                            }
+                                        }
+                                    },
                                     videoTabKeys = videoTabKeys,
                                     pageOrder = pageOrder,
                                     savedTypes = savedTypes,

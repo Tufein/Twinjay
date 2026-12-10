@@ -920,7 +920,11 @@ private fun ControllerStep(
                 PlayerControllerActions.ALL.forEachIndexed { index, action ->
                     val bound = mappings[action.id]
                     val keyLabel =
-                        PlayerControllerActions.labelFor(bound?.keyCode ?: action.defaultKeyCode)
+                        when {
+                            bound != null -> PlayerControllerActions.labelFor(bound.keyCode)
+                            action.hasDefaultKey -> PlayerControllerActions.labelFor(action.defaultKeyCode)
+                            else -> "Not bound"
+                        }
                     FlowCard(
                         icon = Icons.Filled.Keyboard,
                         title = action.label,

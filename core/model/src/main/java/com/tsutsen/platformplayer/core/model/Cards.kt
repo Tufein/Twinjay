@@ -111,3 +111,17 @@ data class ArticleCard(
     val url: String,
     override val sourceId: String? = null,
 ) : Card
+
+/** A queue/history/playlist row as the library's video card. */
+fun ContentItem.toVideoCard(): VideoCard =
+    VideoCard(
+        id = id,
+        title = title,
+        thumbnailUrl = thumbnailUrl,
+        author = author?.name,
+        authorUrl = author?.url?.takeIf { it.isNotEmpty() },
+        durationMs = durationMs,
+        viewCount = viewCount,
+        publishedAt = publishedAt,
+        url = url,
+    )

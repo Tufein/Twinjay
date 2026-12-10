@@ -899,13 +899,18 @@ class PlayerRepositoryImpl(
                 // Per-channel speed: a saved speed applies; leaving such a
                 // channel puts the speed back to normal.
                 _exoPlayer?.setSkipSilenceEnabled(settingsRepository?.preferences?.value?.skipSilence == true)
-                val savedSpeed = ChannelSpeedStore.get(context, channelSpeedKey(resolution.videoDetails?.let { mapVideoDetailsToContentItem(it) } ?: initial))
+                val speedVideo = resolution.videoDetails?.let { mapVideoDetailsToContentItem(it) } ?: initial
+                // A speed set for this exact video wins; otherwise the
+                // channel's default applies.
+                val savedSpeed =
+                    VideoSpeedStore.get(context, speedVideo?.url)
+                        ?: ChannelSpeedStore.get(context, channelSpeedKey(speedVideo))
                 if (savedSpeed != null) {
                     _exoPlayer?.playbackParameters = androidx.media3.common.PlaybackParameters(savedSpeed)
-                    speedFromChannel = true
-                } else if (speedFromChannel) {
+                    speedFromStore = true
+                } else if (speedFromStore) {
                     _exoPlayer?.playbackParameters = androidx.media3.common.PlaybackParameters(1f)
-                    speedFromChannel = false
+                    speedFromStore = false
                 }
                 // Re-arm the once-replay for the new video and re-apply the
                 // repeat mode (repeatMode normally persists across prepares).
@@ -1227,11 +1232,13 @@ class PlayerRepositoryImpl(
                 ?: androidx.media3.common.PlaybackParameters(speed)
         }
         _playerState.update { it.copy(playbackSpeed = speed) }
-        speedFromChannel = false
-        ChannelSpeedStore.put(context, channelSpeedKey(_playerState.value.currentVideo), speed)
+        speedFromStore = false
+        val video = _playerState.value.currentVideo
+        VideoSpeedStore.put(context, video?.url, speed)
+        ChannelSpeedStore.put(context, channelSpeedKey(video), speed)
     }
 
-    @Volatile private var speedFromChannel = false
+    @Volatile private var speedFromStore = false
 
     private var introArmed = false
 

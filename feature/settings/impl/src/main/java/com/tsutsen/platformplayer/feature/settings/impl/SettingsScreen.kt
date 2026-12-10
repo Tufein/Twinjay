@@ -1139,7 +1139,11 @@ private fun ControllerBindingRow(
                 Text(
                     text =
                         if (b == null) {
-                            "${PlayerControllerActions.labelFor(action.defaultKeyCode)} (default)"
+                            if (action.hasDefaultKey) {
+                                "${PlayerControllerActions.labelFor(action.defaultKeyCode)} (default)"
+                            } else {
+                                "Not bound"
+                            }
                         } else {
                             buildString {
                                 append(PlayerControllerActions.labelFor(b.keyCode))

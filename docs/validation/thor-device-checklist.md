@@ -29,6 +29,14 @@ Instellingen > About > "Share app log" of Diagnostics > "Send bug report".
 - [ ] Diagnostics: "Source problems" verschijnt na een bronfout
 - [ ] Lay-outprofiel wisselt mee met wifi/mobiel
 
+## Nieuw in 0.26.0
+- [ ] Video op 1,5× zetten, app herstarten, dezelfde video opnieuw openen: hij start op 1,5×
+- [ ] Een andere video van hetzelfde kanaal start op de kanaalsnelheid (of 1× als die niet is gezet)
+- [ ] Bij dezelfde video 1× kiezen en opnieuw openen: hij start op 1×
+- [ ] Instellingen > Controller: "Previous chapter"/"Next chapter" aan een knop binden; op een video
+      met hoofdstukken springt die knop, op een video zonder doet hij niets
+- [ ] Tweede scherm > Queue > "Save as playlist": er komt een afspeellijst met de wachtrij
+
 ## Nieuw in 0.25.0
 - [ ] Instellingen > Backup & restore > "Export queue": deelbaar tekstbestand; "Import queue" voegt de
       video's achteraan toe (ook na een herinstallatie)

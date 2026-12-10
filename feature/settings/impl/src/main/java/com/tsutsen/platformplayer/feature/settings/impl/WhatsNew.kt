@@ -19,6 +19,12 @@ object WhatsNew {
 
     private val notes: Map<String, String> =
         mapOf(
+            "0.26.0-thor.1" to
+                "- Playback speed is remembered per video; 1× forgets it\n" +
+                "- Channel speed stays the default for other videos\n" +
+                "- Controller: bind buttons for previous/next chapter\n" +
+                "- Second screen: save the queue as a playlist\n" +
+                "- Diagnostics: Retry all failed downloads",
             "0.25.0-thor.1" to
                 "- Backup & restore: export the queue to a file, import it on another device\n" +
                 "- Diagnostics: queued and failed downloads with a Retry now button",

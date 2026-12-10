@@ -24,7 +24,7 @@ internal object ControllerBindings {
         // Explicit assignments win over other actions' defaults. Ignore removed
         // action IDs; a remapped action must no longer react to its former key.
         return actions.firstOrNull { preferences.mappings[it.id]?.keyCode == keyCode }?.id
-            ?: actions.firstOrNull { it.id !in preferences.mappings && it.defaultKeyCode == keyCode }?.id
+            ?: actions.firstOrNull { it.id !in preferences.mappings && it.hasDefaultKey && it.defaultKeyCode == keyCode }?.id
     }
 }
 

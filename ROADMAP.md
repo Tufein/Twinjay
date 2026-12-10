@@ -1,8 +1,14 @@
-# TwinJay roadmap, ronde 9
+# TwinJay roadmap, ronde 10
 
-Opgesteld op 2026-12-10, na release 0.25.0-thor.1. De vorige roadmap (ronde 8) is deels gebouwd;
+Opgesteld op 2026-12-10, na release 0.26.0-thor.1. De vorige roadmap (ronde 9) is deels gebouwd;
 wat nog openstond staat hieronder opnieuw. Dit is een voorstel, geen belofte.
 Formaat: S = enkele uren, M = een dag, L = meerdere dagen. Alles is alleen door CI getest, niet op de Thor.
+
+## Gebouwd in 0.26.0
+
+| # | Item | Wat het doet |
+|---|------|--------------|
+| 15 | Snelheid per video onthouden | Een snelheid die je bij een video kiest blijft bij die video; andere video's houden de kanaalsnelheid. 1× wist de uitzondering. |
 
 ## Gebouwd in 0.25.0
 
@@ -34,13 +40,11 @@ Formaat: S = enkele uren, M = een dag, L = meerdere dagen. Alles is alleen door 
 |---|------|--------|--------|
 | 11 | Kleur van het tweede scherm uit de thumbnail | Retro-arcade gevoel; raakt de Compose-thema's, dus eerst op het toestel proberen. | M |
 | 13 | Echte volume-normalisatie met loudness-data | Nu een schatting; echte data bestaat alleen als de bron het levert. | L |
-| 15 | Snelheid per video onthouden | Nu per kanaal; een gastvideo op 1,5× zetten en de volgende video weer op 1× voelt inconsistent. | S |
 
 ## Volgorde
 
 1. Eerst het testrondje (6) en het afspeellog voor punt 4; dat bepaalt wat echt stuk is.
-2. Daarna 15: klein en laag risico.
-3. 11 en 13 pas na het testrondje.
+2. 11 en 13 pas na het testrondje.
 
 ## Open vragen voor Stefan
 

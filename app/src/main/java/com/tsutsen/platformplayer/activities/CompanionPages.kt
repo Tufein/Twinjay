@@ -115,6 +115,7 @@ internal fun CompanionQueueTabContent(
     onLongClick: (ContentItem) -> Unit,
     onShuffle: () -> Unit,
     onClear: () -> Unit,
+    onSave: () -> Unit,
 ) {
     // Same horizontal component as the Feed queue card on the main screen.
     Column(
@@ -156,6 +157,12 @@ internal fun CompanionQueueTabContent(
                     },
                 )
             }
+        }
+        if (queue.isNotEmpty()) {
+            androidx.compose.material3.TextButton(
+                onClick = onSave,
+                modifier = Modifier.fillMaxWidth(),
+            ) { Text("Save as playlist") }
         }
         Box(
             modifier = Modifier.fillMaxWidth(),
@@ -201,6 +208,7 @@ internal fun CompanionVideoPage(
     onQueueMove: (Int, Int) -> Unit,
     onQueueShuffle: () -> Unit,
     onQueueClear: () -> Unit,
+    onQueueSave: () -> Unit,
     videoTabKeys: List<String> =
         listOf("info", "controls", "comments", "chapters", "recommended", "queue"),
     pageOrder: List<String> = listOf("controls", "video", "tabs"),
@@ -294,6 +302,7 @@ internal fun CompanionVideoPage(
                             onQueueMove = onQueueMove,
                             onQueueShuffle = onQueueShuffle,
                             onQueueClear = onQueueClear,
+                            onQueueSave = onQueueSave,
                             context = context,
                             currentVideo = video,
                             isPlaying = playerState.isPlaying,
@@ -363,6 +372,7 @@ internal fun VideoPageTabs(
     onQueueMove: (Int, Int) -> Unit,
     onQueueShuffle: () -> Unit,
     onQueueClear: () -> Unit,
+    onQueueSave: () -> Unit,
     context: android.content.Context,
     currentVideo: ContentItem?,
     isPlaying: Boolean,
@@ -465,6 +475,7 @@ internal fun VideoPageTabs(
                         },
                         onShuffle = onQueueShuffle,
                         onClear = onQueueClear,
+                        onSave = onQueueSave,
                     )
                 } else if (activeTab == "dot") {
                     // The distraction-free tab: just the video.

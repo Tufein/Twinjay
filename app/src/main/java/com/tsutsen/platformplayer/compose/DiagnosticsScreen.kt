@@ -166,10 +166,16 @@ fun DiagnosticsScreen() {
                 Text(action.label, modifier = Modifier.weight(1f), style = MaterialTheme.typography.bodyMedium)
                 Text(
                     // Show what is bound now, not only the default.
-                    PlayerControllerActions.labelFor(
-                        runCatching { com.tsutsen.platformplayer.Settings.instance.controller.mappings[action.id]?.keyCode }
-                            .getOrNull() ?: action.defaultKeyCode,
-                    ),
+                    run {
+                        val binding = runCatching {
+                            com.tsutsen.platformplayer.Settings.instance.controller.mappings[action.id]?.keyCode
+                        }.getOrNull()
+                        when {
+                            binding != null -> PlayerControllerActions.labelFor(binding)
+                            action.hasDefaultKey -> PlayerControllerActions.labelFor(action.defaultKeyCode)
+                            else -> "Not bound"
+                        }
+                    },
                     style = MaterialTheme.typography.bodySmall,
                 )
             }
@@ -314,6 +320,21 @@ private fun QueuedDownloads() {
                     tick.intValue++
                 }) { Text("Retry now") }
             }
+        }
+        if (queued.any { it.state == com.tsutsen.platformplayer.downloads.VideoDownload.State.ERROR }) {
+            Button(onClick = {
+                queued
+                    .filter { it.state == com.tsutsen.platformplayer.downloads.VideoDownload.State.ERROR }
+                    .forEach { download ->
+                        download.retryAttempts = 0
+                        download.nextRetryAt = 0
+                        download.error = null
+                        download.changeState(com.tsutsen.platformplayer.downloads.VideoDownload.State.QUEUED)
+                        downloads.updateDownloading(download)
+                    }
+                downloads.checkForDownloadsTodos()
+                tick.intValue++
+            }) { Text("Retry all failed") }
         }
     }
 }

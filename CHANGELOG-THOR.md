@@ -1,5 +1,19 @@
 # TwinJay (Thor) changes
 
+## 0.26.0-thor.1 — a speed per video, chapter buttons
+
+- Playback speed is remembered per video as well as per channel. Setting a speed while watching a
+  video keeps that speed for that video; other videos still start at their channel's speed. Picking
+  1× removes the per-video override. The book of overrides is capped at 300 entries, oldest first.
+- Controller: two new bindable actions, "Previous chapter" and "Next chapter" (Settings > Controller).
+  They ship unbound because L1/R1 already seek; bind them to extra buttons, or remap L1/R1 if you
+  prefer chapter jumps over the 10-second step.
+- Second screen > Queue: "Save as playlist" stores the whole queue as a local playlist, the same
+  action as in the player options sheet.
+- Diagnostics: "Retry all failed" restarts every failed download in one tap.
+- Unit tests for the override book (lookup, removal at 1×, ordering, the cap, the small on-disk
+  format and damaged lines).
+
 ## 0.25.0-thor.1 — queue files and a retry you can see
 
 - Settings > Backup & restore: "Export queue" shares the current queue as a small text file;

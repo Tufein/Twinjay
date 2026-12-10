@@ -32,6 +32,8 @@ object PlayerControllerActions {
     const val PLAY_PAUSE = "play_pause"
     const val SEEK_BACK = "seek_back"
     const val SEEK_FORWARD = "seek_forward"
+    const val CHAPTER_BACK = "chapter_back"
+    const val CHAPTER_FORWARD = "chapter_forward"
     const val SPEED_UP = "speed_up"
     const val SPEED_DOWN = "speed_down"
     const val NEXT = "next"
@@ -48,7 +50,10 @@ object PlayerControllerActions {
         val id: String,
         val label: String,
         val defaultKeyCode: Int,
-    )
+    ) {
+        /** Some actions ship unbound; the user assigns a key if wanted. */
+        val hasDefaultKey: Boolean get() = defaultKeyCode != KeyEvent.KEYCODE_UNKNOWN
+    }
 
     /**
      * Note on L2/R2: some controllers report a trigger's digital half under
@@ -63,6 +68,10 @@ object PlayerControllerActions {
             Action(PLAY_PAUSE, "Play / pause", KeyEvent.KEYCODE_MEDIA_PLAY_PAUSE),
             Action(SEEK_BACK, "Jump backwards", KeyEvent.KEYCODE_MEDIA_REWIND),
             Action(SEEK_FORWARD, "Jump forwards", KeyEvent.KEYCODE_MEDIA_FAST_FORWARD),
+            // No default: the shoulder buttons already seek. Bind these to
+            // extra buttons (or remap them) if chapter jumps are wanted.
+            Action(CHAPTER_BACK, "Previous chapter", KeyEvent.KEYCODE_UNKNOWN),
+            Action(CHAPTER_FORWARD, "Next chapter", KeyEvent.KEYCODE_UNKNOWN),
             Action(SPEED_UP, "Speed up (hold)", KeyEvent.KEYCODE_BUTTON_L2),
             Action(SPEED_DOWN, "Speed down (hold)", KeyEvent.KEYCODE_BUTTON_R2),
             Action(NEXT, "Next video", KeyEvent.KEYCODE_MEDIA_NEXT),
@@ -79,6 +88,7 @@ object PlayerControllerActions {
     /** "KEYCODE_MEDIA_PLAY_PAUSE" → "Media play pause". */
     fun labelFor(keyCode: Int): String =
         when (keyCode) {
+            KeyEvent.KEYCODE_UNKNOWN -> "Not bound"
             KEY_RIGHT_STICK_UP -> "Right stick up"
             KEY_RIGHT_STICK_DOWN -> "Right stick down"
             KEY_RIGHT_STICK_LEFT -> "Right stick left"
