@@ -29,6 +29,10 @@ Instellingen > About > "Share app log" of Diagnostics > "Send bug report".
 - [ ] Diagnostics: "Source problems" verschijnt na een bronfout
 - [ ] Lay-outprofiel wisselt mee met wifi/mobiel
 
+## Nieuw in 0.27.0
+- [ ] Tweede scherm > Controls: slaaptimer Off/15/30/60 werkt; het label op het hoofdscherm volgt
+- [ ] Tijdens een timer verschijnt "+15"; bij "End of video" staat er geen "+15"
+
 ## Nieuw in 0.26.0
 - [ ] Video op 1,5× zetten, app herstarten, dezelfde video opnieuw openen: hij start op 1,5×
 - [ ] Een andere video van hetzelfde kanaal start op de kanaalsnelheid (of 1× als die niet is gezet)

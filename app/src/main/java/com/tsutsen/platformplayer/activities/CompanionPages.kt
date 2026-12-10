@@ -209,6 +209,9 @@ internal fun CompanionVideoPage(
     onQueueShuffle: () -> Unit,
     onQueueClear: () -> Unit,
     onQueueSave: () -> Unit,
+    sleepTimerLabel: String = "",
+    onSleepTimer: (Int) -> Unit = {},
+    onExtendSleepTimer: (Int) -> Unit = {},
     videoTabKeys: List<String> =
         listOf("info", "controls", "comments", "chapters", "recommended", "queue"),
     pageOrder: List<String> = listOf("controls", "video", "tabs"),
@@ -303,6 +306,9 @@ internal fun CompanionVideoPage(
                             onQueueShuffle = onQueueShuffle,
                             onQueueClear = onQueueClear,
                             onQueueSave = onQueueSave,
+                            sleepTimerLabel = sleepTimerLabel,
+                            onSleepTimer = onSleepTimer,
+                            onExtendSleepTimer = onExtendSleepTimer,
                             context = context,
                             currentVideo = video,
                             isPlaying = playerState.isPlaying,
@@ -373,6 +379,9 @@ internal fun VideoPageTabs(
     onQueueShuffle: () -> Unit,
     onQueueClear: () -> Unit,
     onQueueSave: () -> Unit,
+    sleepTimerLabel: String = "",
+    onSleepTimer: (Int) -> Unit = {},
+    onExtendSleepTimer: (Int) -> Unit = {},
     context: android.content.Context,
     currentVideo: ContentItem?,
     isPlaying: Boolean,
@@ -444,6 +453,9 @@ internal fun VideoPageTabs(
                         introChannelKey = video.author?.url ?: video.author?.id,
                         videoUrl = video.url,
                         companionWindow = companionWindow,
+                        sleepTimerLabel = sleepTimerLabel,
+                        onSleepTimer = onSleepTimer,
+                        onExtendSleepTimer = onExtendSleepTimer,
                     )
                 } else if (activeTab == "queue") {
                     // Queue tab: the playing video pinned on top, then

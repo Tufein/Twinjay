@@ -37,6 +37,7 @@ import androidx.compose.material.icons.filled.Pause
 import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material.icons.filled.SkipNext
 import androidx.compose.material.icons.filled.SkipPrevious
+import androidx.compose.material.icons.filled.Timer
 import androidx.compose.material.icons.filled.VolumeUp
 import androidx.compose.material3.BottomSheetScaffold
 import androidx.compose.material3.Button
@@ -635,6 +636,9 @@ internal fun CompanionControlsTab(
     onSetSpeed: (Float) -> Unit = {},
     introChannelKey: String? = null,
     videoUrl: String? = null,
+    sleepTimerLabel: String = "",
+    onSleepTimer: (Int) -> Unit = {},
+    onExtendSleepTimer: (Int) -> Unit = {},
 ) {
     val context = LocalContext.current
     // Dragged seek position — the slider follows the finger, the player
@@ -789,6 +793,36 @@ internal fun CompanionControlsTab(
                             selected = kotlin.math.abs(speed - v) < 0.01f,
                             onClick = { onSetSpeed(v) },
                             label = { Text(if (v == 1f) "1x" else "${v}x".replace(".0x", "x")) },
+                        )
+                    }
+                }
+                // Sleep timer within thumb reach: off / 15 / 30 / 60 min,
+                // plus "+15" while a minute timer runs.
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.SpaceEvenly,
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    Icon(
+                        imageVector = Icons.Filled.Timer,
+                        contentDescription = "Sleep timer",
+                        modifier = Modifier.size(20.dp),
+                        tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                    listOf("Off" to 0, "15m" to 15, "30m" to 30, "60m" to 60).forEach { (label, minutes) ->
+                        androidx.compose.material3.FilterChip(
+                            selected =
+                                (minutes == 0 && sleepTimerLabel.isEmpty()) ||
+                                    sleepTimerLabel == "$minutes min",
+                            onClick = { onSleepTimer(minutes) },
+                            label = { Text(label) },
+                        )
+                    }
+                    if (sleepTimerLabel.endsWith(" min")) {
+                        androidx.compose.material3.FilterChip(
+                            selected = false,
+                            onClick = { onExtendSleepTimer(15) },
+                            label = { Text("+15") },
                         )
                     }
                 }

@@ -487,6 +487,9 @@ internal fun CompanionContent(
                                             }
                                         }
                                     },
+                                    sleepTimerLabel = playerState.sleepTimerLabel,
+                                    onSleepTimer = { minutes -> playerRepository.setSleepTimer(minutes) },
+                                    onExtendSleepTimer = { playerRepository.extendSleepTimer(it) },
                                     videoTabKeys = videoTabKeys,
                                     pageOrder = pageOrder,
                                     savedTypes = savedTypes,

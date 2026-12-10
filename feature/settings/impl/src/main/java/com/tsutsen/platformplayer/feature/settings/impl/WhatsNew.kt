@@ -19,6 +19,8 @@ object WhatsNew {
 
     private val notes: Map<String, String> =
         mapOf(
+            "0.27.0-thor.1" to
+                "- Second screen: sleep timer buttons (Off / 15 / 30 / 60 and +15)",
             "0.26.0-thor.1" to
                 "- Playback speed is remembered per video; 1× forgets it\n" +
                 "- Channel speed stays the default for other videos\n" +

@@ -1,8 +1,14 @@
-# TwinJay roadmap, ronde 10
+# TwinJay roadmap, ronde 11
 
-Opgesteld op 2026-12-10, na release 0.26.0-thor.1. De vorige roadmap (ronde 9) is deels gebouwd;
+Opgesteld op 2026-12-10, na release 0.27.0-thor.1. De vorige roadmap (ronde 10) is deels gebouwd;
 wat nog openstond staat hieronder opnieuw. Dit is een voorstel, geen belofte.
 Formaat: S = enkele uren, M = een dag, L = meerdere dagen. Alles is alleen door CI getest, niet op de Thor.
+
+## Gebouwd in 0.27.0
+
+| # | Item | Wat het doet |
+|---|------|--------------|
+| — | Slaaptimer op het tweede scherm | Controls-tab: Off / 15 / 30 / 60 min en "+15" zonder naar het hoofdscherm te gaan. |
 
 ## Gebouwd in 0.26.0
 

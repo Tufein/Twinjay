@@ -1,5 +1,12 @@
 # TwinJay (Thor) changes
 
+## 0.27.0-thor.1 — sleep timer on the second screen
+
+- Second screen > Controls: the sleep timer now sits within thumb reach. Off / 15 / 30 / 60 minutes,
+  and a "+15" chip while a minute timer runs. The controls tab shows the same state as the main
+  screen; changing it there updates the player immediately.
+- The row keeps working with "End of video": no chip is selected, and "+15" is hidden.
+
 ## 0.26.0-thor.1 — a speed per video, chapter buttons
 
 - Playback speed is remembered per video as well as per channel. Setting a speed while watching a
