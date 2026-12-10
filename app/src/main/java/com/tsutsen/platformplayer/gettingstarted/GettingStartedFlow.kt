@@ -267,6 +267,7 @@ fun GettingStartedFlow(
                                             mappings = mappings,
                                             seekBackSeconds = preferences.controller.seekBackSeconds,
                                             seekForwardSeconds = preferences.controller.seekForwardSeconds,
+                                            chapterSkip = preferences.controller.chapterSkip,
                                         )
                                     )
                                 }
@@ -396,6 +397,7 @@ fun GettingStartedFlow(
                             mappings = newMappings,
                             seekBackSeconds = preferences.controller.seekBackSeconds,
                             seekForwardSeconds = preferences.controller.seekForwardSeconds,
+                            chapterSkip = preferences.controller.chapterSkip,
                         )
                     )
                 }
@@ -411,6 +413,7 @@ fun GettingStartedFlow(
                             mappings = newMappings,
                             seekBackSeconds = preferences.controller.seekBackSeconds,
                             seekForwardSeconds = preferences.controller.seekForwardSeconds,
+                            chapterSkip = preferences.controller.chapterSkip,
                         )
                     )
                 }

@@ -19,6 +19,11 @@ object WhatsNew {
 
     private val notes: Map<String, String> =
         mapOf(
+            "0.24.0-thor.1" to
+                "- Chapter skip on the L1/R1 shoulder buttons (videos with chapters)\n" +
+                "- Second screen queue: shuffle upcoming and clear the queue\n" +
+                "- Export the watch history as CSV\n" +
+                "- Failed downloads retry automatically with a growing wait",
             "0.23.0-thor.1" to
                 "- The queue is kept after a restart\n" +
                 "- Queue: shuffle upcoming videos, or save it as a playlist\n" +

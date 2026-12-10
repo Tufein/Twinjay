@@ -466,6 +466,8 @@ internal fun CompanionContent(
                                     onQueuePlay = { index -> playbackQueueRepository.playAt(index) },
                                     onQueueRemove = { url -> playbackQueueRepository.remove(url) },
                                     onQueueMove = { from, to -> playbackQueueRepository.move(from, to) },
+                                    onQueueShuffle = { playbackQueueRepository.shuffleUpcoming() },
+                                    onQueueClear = { playbackQueueRepository.clearUpcoming() },
                                     videoTabKeys = videoTabKeys,
                                     pageOrder = pageOrder,
                                     savedTypes = savedTypes,

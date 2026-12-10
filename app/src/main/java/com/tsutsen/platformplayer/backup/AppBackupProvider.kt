@@ -1,7 +1,12 @@
 package com.tsutsen.platformplayer.backup
 
 import android.net.Uri
+import androidx.core.app.ShareCompat
+import androidx.core.content.FileProvider
+import com.tsutsen.platformplayer.R
 import com.tsutsen.platformplayer.Settings
+import com.tsutsen.platformplayer.UIDialogs
+import com.tsutsen.platformplayer.core.database.dao.HistoryDao
 import com.tsutsen.platformplayer.core.database.dao.SavedVideoDao
 import com.tsutsen.platformplayer.readBytes
 import com.tsutsen.platformplayer.feature.settings.impl.BackupProvider
@@ -9,7 +14,9 @@ import com.tsutsen.platformplayer.feature.settings.impl.BackupSummary
 import com.tsutsen.platformplayer.states.StateApp
 import com.tsutsen.platformplayer.states.StateBackup
 import com.tsutsen.platformplayer.states.StateSubscriptions
+import java.io.File
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonElement
@@ -27,8 +34,12 @@ import javax.inject.Singleton
  * a single IO pass, no background work.
  */
 @Singleton
-class AppBackupProvider @Inject constructor(private val savedVideoDao: SavedVideoDao) :
-    BackupProvider {
+class AppBackupProvider
+    @Inject
+    constructor(
+        private val savedVideoDao: SavedVideoDao,
+        private val historyDao: HistoryDao,
+    ) : BackupProvider {
 
     override suspend fun summary(): BackupSummary = withContext(Dispatchers.IO) {
         val subscriptions = StateSubscriptions.instance.getSubscriptions()
@@ -64,6 +75,38 @@ class AppBackupProvider @Inject constructor(private val savedVideoDao: SavedVide
         StateApp.instance.requestFileReadAccess(activity, null, "application/zip") { doc ->
             val bytes = doc?.readBytes(context) ?: return@requestFileReadAccess
             StateBackup.importZipBytes(context, StateApp.instance.scope, bytes)
+        }
+    }
+
+    override fun exportHistoryCsv() {
+        val context = StateApp.instance.contextOrNull ?: return
+        val activity = StateApp.instance.activity ?: return
+        StateApp.instance.scope.launch(Dispatchers.IO) {
+            try {
+                val rows = historyDao.getAll()
+                if (rows.isEmpty()) {
+                    withContext(Dispatchers.Main) { UIDialogs.toast("No watch history to export") }
+                    return@launch
+                }
+                val dir = File(context.cacheDir, "shares").apply { mkdirs() }
+                val stamp =
+                    java.time.LocalDate.now().format(java.time.format.DateTimeFormatter.ISO_LOCAL_DATE)
+                val file = File(dir, "TwinJay-history-$stamp.csv")
+                file.writeText(WatchHistoryCsv.build(rows))
+                val uri = FileProvider.getUriForFile(context, context.resources.getString(R.string.authority), file)
+                withContext(Dispatchers.Main) {
+                    ShareCompat.IntentBuilder(activity)
+                        .setType("text/csv")
+                        .setSubject("TwinJay watch history")
+                        .setStream(uri)
+                        .setChooserTitle("Export watch history")
+                        .startChooser()
+                }
+            } catch (t: Throwable) {
+                withContext(Dispatchers.Main) {
+                    UIDialogs.toast("Could not export the watch history: ${t.message}")
+                }
+            }
         }
     }
 

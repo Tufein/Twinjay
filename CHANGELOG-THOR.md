@@ -1,5 +1,21 @@
 # TwinJay (Thor) changes
 
+## 0.24.0-thor.1 — chapters on the shoulders, queue control and history CSV
+
+- Controller: L1/R1 jump to the previous/next chapter when the video has chapters; videos without
+  chapters (or with "Chapter skip on shoulders" off) seek by the configured step. Backwards near the
+  start of a chapter goes to the previous one; elsewhere it restarts the current chapter.
+- Second screen: the Queue tab gets "Shuffle upcoming" and "Clear queue" (with a confirmation).
+  Clearing keeps the video that is playing.
+- Settings > Backup & restore: "Export watch history (CSV)" writes one row per video with title,
+  channel, dates, position, duration and percentage watched, and opens the share sheet. The file is
+  UTF-8 with a BOM, so Excel opens it directly.
+- Downloads: a failed download stays queued and is retried automatically after 1, 5, 15, 60, 180 and
+  360 minutes (the last wait is reused). The next attempt is persisted, so an app restart continues
+  the backoff instead of retrying immediately; a WorkManager job wakes the queue when it is due.
+- New unit tests for the chapter targeting, the CSV writer, the backoff schedule and the queue
+  clear-upcoming rule.
+
 ## 0.23.0-thor.1 — queue that lasts, shuffle and a longer sleep timer
 
 - Queue: the queue is saved and restored after the app restarts (up to 200 items). Nothing starts

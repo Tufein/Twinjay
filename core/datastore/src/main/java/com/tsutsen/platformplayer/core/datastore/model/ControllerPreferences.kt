@@ -25,4 +25,9 @@ data class ControllerPreferences(
     val mappings: Map<String, ControllerBinding> = emptyMap(),
     val seekBackSeconds: Int = 10,
     val seekForwardSeconds: Int = 30,
+    /**
+     * Shoulder buttons jump between chapters when the video has them; without
+     * chapters (or with this off) they seek by the configured step.
+     */
+    val chapterSkip: Boolean = true,
 )

@@ -205,6 +205,8 @@ class Settings {
         ) else emptyMap(),
         var seekBackSeconds: Int = 10,
         var seekForwardSeconds: Int = if (BuildConfig.IS_THOR_BUILD) 10 else 30,
+        // Shoulder buttons jump between chapters when the video has them.
+        var chapterSkip: Boolean = true,
     )
     // Second-screen library: the four 2x2 slots. Each entry is a section id
     // or a "playlist:<id>" reference (see Settings > Dual screen).

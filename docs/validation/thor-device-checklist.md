@@ -29,6 +29,15 @@ Instellingen > About > "Share app log" of Diagnostics > "Send bug report".
 - [ ] Diagnostics: "Source problems" verschijnt na een bronfout
 - [ ] Lay-outprofiel wisselt mee met wifi/mobiel
 
+## Nieuw in 0.24.0
+- [ ] Video met hoofdstukken: L1/R1 springt naar het vorige/volgende hoofdstuk; zonder hoofdstukken
+      schuift het nog steeds 10 s (Instellingen > Controller > "Chapter skip on shoulders" uit = altijd 10 s)
+- [ ] Terug aan het begin van een hoofdstuk gaat naar het vorige; later in het hoofdstuk herstart het
+- [ ] Tweede scherm > Queue: "Shuffle upcoming" en "Clear queue" (met bevestiging); de spelende video blijft
+- [ ] Instellingen > Backup & restore > "Export watch history (CSV)": deelbaar bestand, opent in een spreadsheet
+- [ ] Download laten mislukken (vliegtuigmodus aan/uit): na ±1 minuut probeert hij het zelf opnieuw,
+      daarna 5, 15, 60 min; herstart van de app reset de teller niet
+
 ## Nieuw in 0.23.0
 - [ ] Zet een paar video's in de wachtrij, sluit de app helemaal af en open hem opnieuw: de wachtrij staat er nog, er start niets vanzelf
 - [ ] Opties > Queue > "Shuffle upcoming": de volgorde na de huidige video verandert, de huidige video blijft spelen

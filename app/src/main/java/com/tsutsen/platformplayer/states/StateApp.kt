@@ -679,7 +679,7 @@ class StateApp {
             StateDownloads.instance.checkForOutdatedPlaylists();
 
             StateDownloads.instance.getDownloadPlaylists();
-            if (!StateDownloads.instance.getDownloading().isEmpty())
+            if (StateDownloads.instance.getDownloading().any { it.nextRetryAt <= System.currentTimeMillis() })
                 DownloadService.getOrCreateService(context);
         }
 

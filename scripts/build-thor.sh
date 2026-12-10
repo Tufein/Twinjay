@@ -23,6 +23,8 @@ fi
     --tests '*SponsorBlockTest' \
     --tests '*CompanionSleepPolicyTest' \
     --tests '*TakeoutCsvTest' \
+    --tests '*WatchHistoryCsvTest' \
+    --tests '*DownloadRetryTest' \
     --tests '*HomeFilterTest' \
     --tests '*StaleDownloadsTest' \
     --tests '*SourceErrorsTest' \

@@ -200,6 +200,11 @@ class PlaybackQueueRepositoryImpl
             _queue.value = emptyList()
         }
 
+        override fun clearUpcoming() {
+            val currentUrl = playerRepository.playerState.value.currentVideo?.url
+            _queue.value = com.tsutsen.platformplayer.core.data.player.QueueClear.keepCurrent(_queue.value, currentUrl)
+        }
+
         companion object {
             private const val TAG = "PlaybackQueue"
             private const val UP_NEXT_SECONDS = 8

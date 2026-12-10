@@ -44,6 +44,13 @@ interface PlaybackQueueRepository {
     fun move(from: Int, to: Int)
     fun clear()
 
+    /**
+     * Drops every pending item but keeps the video that is playing (if any).
+     * This is the second screen's "Clear queue": playback continues, the
+     * queue card just empties.
+     */
+    fun clearUpcoming()
+
     /** Puts everything after the current video in random order; what plays now stays put. */
     fun shuffleUpcoming()
 

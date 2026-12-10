@@ -14,6 +14,8 @@ import com.tsutsen.platformplayer.R
 import com.tsutsen.platformplayer.Settings
 import com.tsutsen.platformplayer.activities.MainActivity
 import com.tsutsen.platformplayer.api.http.ManagedHttpClient
+import com.tsutsen.platformplayer.background.DownloadRetryWorker
+import com.tsutsen.platformplayer.downloads.DownloadRetry
 import com.tsutsen.platformplayer.downloads.VideoDownload
 import com.tsutsen.platformplayer.engine.exceptions.ScriptReloadRequiredException
 import com.tsutsen.platformplayer.exceptions.DownloadException
@@ -156,12 +158,25 @@ class DownloadService : Service() {
 
     private suspend fun doDownloading() {
         Logger.i(TAG, "doDownloading - Starting Downloads");
-        val ignore = mutableListOf<VideoDownload>();
-        var currentVideo: VideoDownload? = StateDownloads.instance.getDownloading().firstOrNull();
-        while (currentVideo != null)
-        {
+        val skipped = mutableListOf<VideoDownload>();
+        while (true) {
+            // Only items whose backoff has elapsed: a failed download is
+            // retried by DownloadRetryWorker, not by spinning here.
+            val now = System.currentTimeMillis();
+            val currentVideo = StateDownloads.instance.getDownloading()
+                .firstOrNull { it !in skipped && it.nextRetryAt <= now }
+                ?: break;
+
+            if(!Settings.instance.downloads.shouldDownload()) {
+                Logger.i(TAG, "Downloading disabled on current network, leaving the queue for later");
+                break;
+            }
+
             try {
                 doDownload(currentVideo);
+            }
+            catch(ex: CancellationException) {
+                throw ex;
             }
             catch(ex: SocketException) {
                 var msg = ex.message;
@@ -169,9 +184,8 @@ class DownloadService : Service() {
                     msg = "Downloading disabled on current network";
 
                 Logger.e(TAG, "Failed download [${currentVideo.name}]: ${msg}", ex);
-                currentVideo.error = msg;
-                currentVideo.changeState(VideoDownload.State.ERROR);
-                ignore.add(currentVideo);
+                markFailed(currentVideo, msg ?: "Connection failed");
+                skipped.add(currentVideo);
 
                 //Give it a sec
                 delay(500);
@@ -189,32 +203,53 @@ class DownloadService : Service() {
                     StateDownloads.instance.removeDownload(currentVideo);
                     StateDownloads.instance.preventPlaylistDownload(currentVideo);
                 }
-                else
+                else {
                     Logger.e(TAG, "Failed download [${currentVideo.name}]: ${ex.message}", ex);
-                currentVideo.error = ex.message;
-                currentVideo.changeState(VideoDownload.State.ERROR);
-                ignore.add(currentVideo);
-
-                if(ex !is CancellationException) {
-                    StateAnnouncement.instance.registerAnnouncement(
-                        currentVideo.id.value ?: ("" + currentVideo.id.pluginId),
-                        "Download failed",
-                        "Download for [${currentVideo.name}] failed.\nDownloads are automatically retried.\nReason: ${ex.message}",
-                        AnnouncementType.SESSION,
-                        null,
-                        "download"
-                    );
+                    markFailed(currentVideo, ex.message ?: "Download failed");
                 }
+                skipped.add(currentVideo);
 
                 //Give it a sec
                 delay(500);
             }
             StateDownloads.instance.updateDownloading(currentVideo);
-
-            currentVideo = StateDownloads.instance.getDownloading().filter { !ignore.contains(it) }.firstOrNull();
         }
+        scheduleRetry();
         Logger.i(TAG, "doDownloading - Ending Downloads");
         stopService(this);
+    }
+
+    /**
+     * Records a failed attempt and moves the next one forward with the
+     * shared backoff schedule. The download stays in the queue (visible as
+     * ERROR) instead of disappearing, and the worker retries it when due.
+     */
+    private fun markFailed(download: VideoDownload, reason: String) {
+        val now = System.currentTimeMillis();
+        download.retryAttempts += 1;
+        download.nextRetryAt = DownloadRetry.nextAttemptAt(now, download.retryAttempts);
+        val waits = DownloadRetry.describeDelay(download.retryAttempts);
+        download.error = "$reason (retrying in $waits)";
+        download.changeState(VideoDownload.State.ERROR);
+
+        StateAnnouncement.instance.registerAnnouncement(
+            download.id.value ?: ("" + download.id.pluginId),
+            "Download failed",
+            "Download for [${download.name}] failed.\nRetrying in $waits.\nReason: $reason",
+            AnnouncementType.SESSION,
+            null,
+            "download"
+        );
+    }
+
+    /** Schedules the next automatic attempt, if any download is waiting. */
+    private fun scheduleRetry() {
+        val now = System.currentTimeMillis();
+        val next = StateDownloads.instance.getDownloading()
+            .filter { it.retryAttempts > 0 && it.nextRetryAt > 0 }
+            .minOfOrNull { it.nextRetryAt }
+            ?: return;
+        DownloadRetryWorker.schedule(this, (next - now).coerceAtLeast(1_000L));
     }
 
 

@@ -203,9 +203,10 @@ class StateDownloads {
 
     fun checkForDownloadsTodos() {
         val hasPlaylistChanged = checkForOutdatedPlaylists();
-        val hasDownloads = _downloading.hasItems();
+        val now = System.currentTimeMillis();
+        val hasDueDownloads = _downloading.getItems().any { it.nextRetryAt <= now };
 
-        if((hasPlaylistChanged || hasDownloads) && Settings.instance.downloads.shouldDownload())
+        if((hasPlaylistChanged || hasDueDownloads) && Settings.instance.downloads.shouldDownload())
             StateApp.withContext {
                 DownloadService.getOrCreateService(it);
             }

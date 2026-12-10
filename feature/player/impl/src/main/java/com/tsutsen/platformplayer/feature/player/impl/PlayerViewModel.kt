@@ -829,6 +829,36 @@ class PlayerViewModel
             }
         }
 
+        /**
+         * Chapter-aware seek for the shoulder buttons. When chapter skipping
+         * is on and the video has chapters, jump to the previous/next chapter
+         * start; otherwise fall back to the configured jump step. A video
+         * without a next/previous chapter also falls back, so the button
+         * never feels dead.
+         */
+        private fun seekChapterOrBy(
+            state: PlayerUiState.Loaded,
+            deltaMs: Long,
+            direction: Int,
+            chapterSkip: Boolean,
+        ) {
+            if (chapterSkip && state.chapters.isNotEmpty()) {
+                val playerState = playerRepository.playerState.value
+                val position = playerRepository.exoPlayer?.currentPosition ?: playerState.currentPositionMs
+                val target =
+                    if (direction < 0) ChapterSeek.previousStart(state.chapters, position)
+                    else ChapterSeek.nextStart(state.chapters, position)
+                if (target != null) {
+                    val duration =
+                        playerRepository.exoPlayer?.duration?.takeIf { it > 0 }
+                            ?: playerState.durationMs
+                    seekTo(PlayerSeekBounds.clamp(target, duration, endPaddingMs = 500))
+                    return
+                }
+            }
+            seekBy(deltaMs)
+        }
+
         /** Current ExoPlayer position in ms (0 when no player). */
         fun currentPositionMs(): Long = playerRepository.exoPlayer?.currentPosition ?: 0L
 
@@ -925,10 +955,10 @@ class PlayerViewModel
                                 if (state.isPlaying) pause() else resume()
 
                             PlayerControllerActions.SEEK_BACK ->
-                                seekBy(-prefs.seekBackSeconds * 1000L)
+                                seekChapterOrBy(state, -(prefs.seekBackSeconds * 1000L), -1, prefs.chapterSkip)
 
                             PlayerControllerActions.SEEK_FORWARD ->
-                                seekBy(prefs.seekForwardSeconds * 1000L)
+                                seekChapterOrBy(state, prefs.seekForwardSeconds * 1000L, 1, prefs.chapterSkip)
 
                             PlayerControllerActions.NEXT -> skipNext()
                             PlayerControllerActions.PREVIOUS -> skipPrevious()

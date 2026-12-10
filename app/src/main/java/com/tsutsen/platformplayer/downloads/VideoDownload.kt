@@ -187,6 +187,13 @@ class VideoDownload {
 
     var error: String? = null;
 
+    // Automatic retry bookkeeping (see DownloadRetry): how many automatic
+    // attempts already failed, and the earliest epoch millis for the next
+    // one. Persisted with the queue so an app restart does not reset the
+    // backoff and hammer a failing source.
+    var retryAttempts: Int = 0;
+    var nextRetryAt: Long = 0;
+
     var videoFilePath: String? = null;
     var videoFileNameBase: String? = null;
     var videoFileNameExt: String? = null;

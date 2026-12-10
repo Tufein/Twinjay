@@ -1,5 +1,6 @@
 package com.tsutsen.platformplayer.player
 
+import com.tsutsen.platformplayer.core.data.player.QueueClear
 import com.tsutsen.platformplayer.core.data.player.QueuePlaylistName
 import com.tsutsen.platformplayer.core.data.player.QueueShuffle
 import com.tsutsen.platformplayer.core.data.player.SleepExtend
@@ -59,5 +60,20 @@ class QueueShuffleTest {
     fun playlistNamePadsTheNumbers() {
         assertEquals("Queue 2026-01-05 07:09", QueuePlaylistName.of(2026, 1, 5, 7, 9))
         assertEquals("Queue 2026-11-28 14:05", QueuePlaylistName.of(2026, 11, 28, 14, 5))
+    }
+
+    @Test
+    fun clearQueueKeepsOnlyThePlayingVideo() {
+        assertEquals(listOf(item(3)), QueueClear.keepCurrent(queue, "u3"))
+    }
+
+    @Test
+    fun clearQueueWithoutACurrentVideoEmptiesEverything() {
+        assertEquals(emptyList<ContentItem>(), QueueClear.keepCurrent(queue, null))
+    }
+
+    @Test
+    fun clearQueueDropsItemsBeforeTheCurrentVideoToo() {
+        assertEquals(listOf(item(5)), QueueClear.keepCurrent(queue, "u5"))
     }
 }

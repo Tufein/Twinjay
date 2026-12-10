@@ -65,6 +65,7 @@ class SettingsRepositoryImpl
                         mappings = s.controller.mappings,
                         seekBackSeconds = s.controller.seekBackSeconds,
                         seekForwardSeconds = s.controller.seekForwardSeconds,
+                        chapterSkip = s.controller.chapterSkip,
                     ),
                 playerGestures=
                     PlayerGesturePreferences(
@@ -315,6 +316,7 @@ class SettingsRepositoryImpl
             s.controller.mappings = prefs.mappings
             s.controller.seekBackSeconds = prefs.seekBackSeconds
             s.controller.seekForwardSeconds = prefs.seekForwardSeconds
+            s.controller.chapterSkip = prefs.chapterSkip
             s.save()
             emit()
         }

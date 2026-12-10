@@ -25,9 +25,21 @@ object PlaybackQueueOrder {
     }
 }
 
-/** Shuffling of the part of the queue that has not played yet. */
-object QueueShuffle {
+/** Rules for the second screen's "Clear queue" action. */
+object QueueClear {
     /**
+     * Keeps only the video that is playing. Without a current video the
+     * whole queue goes. Anything before the current video is dropped too:
+     * the queue's contract is that the playing video is its head.
+     */
+    fun keepCurrent(
+        queue: List<ContentItem>,
+        currentUrl: String?,
+    ): List<ContentItem> = if (currentUrl == null) emptyList() else queue.filter { it.url == currentUrl }
+}
+
+/** Shuffling of the part of the queue that has not played yet. */
+object QueueShuffle {    /**
      * Returns [queue] with everything after the current video in random
      * order. The current video (and anything before it) keeps its place, so
      * shuffling never changes what is playing. Without a current video in

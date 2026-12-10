@@ -25,4 +25,11 @@ interface BackupProvider {
     fun exportBackup()
 
     fun importBackup()
+
+    /**
+     * Writes the watch history as CSV and opens the share sheet. Runs the
+     * database read off the main thread and reports when there is nothing
+     * to export.
+     */
+    fun exportHistoryCsv()
 }

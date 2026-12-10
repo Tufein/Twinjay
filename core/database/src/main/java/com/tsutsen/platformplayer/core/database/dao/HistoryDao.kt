@@ -10,6 +10,10 @@ interface HistoryDao {
     @Query("SELECT * FROM history ORDER BY watchedAt DESC")
     fun observeAll(): Flow<List<HistoryEntity>>
 
+    /** One-shot snapshot for exports. */
+    @Query("SELECT * FROM history ORDER BY watchedAt DESC")
+    suspend fun getAll(): List<HistoryEntity>
+
     @Query("SELECT * FROM history WHERE contentUrl = :url")
     suspend fun getByUrl(url: String): HistoryEntity?
 

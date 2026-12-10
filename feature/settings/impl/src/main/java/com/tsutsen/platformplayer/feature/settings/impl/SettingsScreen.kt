@@ -2169,6 +2169,18 @@ private fun SectionItems(
                         onClick = { onChoiceSelected(Choice.CONTROLLER_SEEK_BACK) },
                         groupPosition = GroupPosition.Middle,
                     )
+                    SettingsSwitchCard(
+                        icon = Icons.Filled.Reorder,
+                        title = "Chapter skip on shoulders",
+                        subtitle =
+                            "When the video has chapters, the shoulder buttons jump to the " +
+                                "previous or next chapter instead of the step above",
+                        checked = state.controller.chapterSkip,
+                        onCheckedChange = { enabled ->
+                            viewModel.setController(state.controller.copy(chapterSkip = enabled))
+                        },
+                        groupPosition = GroupPosition.Middle,
+                    )
                     SettingsOptionCard(
                         icon = Icons.Filled.Forward30,
                         title = "Forwards jump step",
@@ -2342,6 +2354,13 @@ private fun BackupItems(viewModel: SettingsViewModel) {
                 subtitle = "Save settings, subscriptions, playlists, watch later, history and plugins to a file",
                 onClick = { viewModel.exportBackup() },
                 groupPosition = GroupPosition.First,
+            )
+            SettingsOptionCard(
+                icon = Icons.Filled.Upload,
+                title = "Export watch history (CSV)",
+                subtitle = "One row per video with title, channel, watch time and dates — opens in a spreadsheet",
+                onClick = { viewModel.exportHistoryCsv() },
+                groupPosition = GroupPosition.Middle,
             )
             SettingsOptionCard(
                 icon = Icons.Filled.Restore,

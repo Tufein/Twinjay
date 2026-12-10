@@ -113,23 +113,66 @@ internal fun CompanionQueueTabContent(
     onMove: (Int, Int) -> Unit,
     onPlayPause: () -> Unit,
     onLongClick: (ContentItem) -> Unit,
+    onShuffle: () -> Unit,
+    onClear: () -> Unit,
 ) {
     // Same horizontal component as the Feed queue card on the main screen.
-    Box(
+    Column(
         modifier = Modifier.fillMaxSize().padding(top = 12.dp),
-        contentAlignment = Alignment.TopCenter,
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.spacedBy(8.dp),
     ) {
-        QueueStripCard(
-            queue = queue,
-            current = current,
-            isPlaying = isPlaying,
-            onPlay = onPlayItem,
-            onRemove = onRemove,
-            onMove = onMove,
-            onPlayPause = onPlayPause,
-            onLongClick = onLongClick,
+        val hasUpcoming = queue.any { it.url != current?.url }
+        if (hasUpcoming) {
+            var confirmClear by remember { mutableStateOf(false) }
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+            ) {
+                androidx.compose.material3.FilledTonalButton(
+                    onClick = onShuffle,
+                    modifier = Modifier.weight(1f),
+                ) { Text("Shuffle upcoming") }
+                androidx.compose.material3.OutlinedButton(
+                    onClick = { confirmClear = true },
+                    modifier = Modifier.weight(1f),
+                ) { Text("Clear queue") }
+            }
+            if (confirmClear) {
+                androidx.compose.material3.AlertDialog(
+                    onDismissRequest = { confirmClear = false },
+                    title = { Text("Clear the queue?") },
+                    text = { Text("The video that is playing keeps playing. Everything after it is removed.") },
+                    confirmButton = {
+                        androidx.compose.material3.TextButton(
+                            onClick = {
+                                confirmClear = false
+                                onClear()
+                            },
+                        ) { Text("Clear") }
+                    },
+                    dismissButton = {
+                        androidx.compose.material3.TextButton(onClick = { confirmClear = false }) { Text("Cancel") }
+                    },
+                )
+            }
+        }
+        Box(
             modifier = Modifier.fillMaxWidth(),
-        )
+            contentAlignment = Alignment.TopCenter,
+        ) {
+            QueueStripCard(
+                queue = queue,
+                current = current,
+                isPlaying = isPlaying,
+                onPlay = onPlayItem,
+                onRemove = onRemove,
+                onMove = onMove,
+                onPlayPause = onPlayPause,
+                onLongClick = onLongClick,
+                modifier = Modifier.fillMaxWidth(),
+            )
+        }
     }
 }
 
@@ -156,6 +199,8 @@ internal fun CompanionVideoPage(
     onQueuePlay: (Int) -> Unit,
     onQueueRemove: (String) -> Unit,
     onQueueMove: (Int, Int) -> Unit,
+    onQueueShuffle: () -> Unit,
+    onQueueClear: () -> Unit,
     videoTabKeys: List<String> =
         listOf("info", "controls", "comments", "chapters", "recommended", "queue"),
     pageOrder: List<String> = listOf("controls", "video", "tabs"),
@@ -247,6 +292,8 @@ internal fun CompanionVideoPage(
                             onQueuePlay = onQueuePlay,
                             onQueueRemove = onQueueRemove,
                             onQueueMove = onQueueMove,
+                            onQueueShuffle = onQueueShuffle,
+                            onQueueClear = onQueueClear,
                             context = context,
                             currentVideo = video,
                             isPlaying = playerState.isPlaying,
@@ -314,6 +361,8 @@ internal fun VideoPageTabs(
     onQueuePlay: (Int) -> Unit,
     onQueueRemove: (String) -> Unit,
     onQueueMove: (Int, Int) -> Unit,
+    onQueueShuffle: () -> Unit,
+    onQueueClear: () -> Unit,
     context: android.content.Context,
     currentVideo: ContentItem?,
     isPlaying: Boolean,
@@ -414,6 +463,8 @@ internal fun VideoPageTabs(
                                 ),
                             )
                         },
+                        onShuffle = onQueueShuffle,
+                        onClear = onQueueClear,
                     )
                 } else if (activeTab == "dot") {
                     // The distraction-free tab: just the video.
